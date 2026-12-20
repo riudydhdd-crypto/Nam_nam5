@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nam Nam | متجر مستحضرات التجميل</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --main-pink: #ff69b4;
+            --soft-pink: #ffb6c1;
+            --light-pink: #ffe4ee;
+            --bg-pink: #fff0f6;
+            --deep-pink: #e84393;
+            --text-color: #4a2536;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-pink);
+            color: var(--text-color);
+            padding-bottom: 90px;
+        }
+
+        .marquee-bar {
+            background: linear-gradient(90deg, var(--main-pink), var(--deep-pink));
+            color: var(--white);
+            padding: 9px 0;
+            font-size: 0.88rem;
+            font-weight: 700;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        header {
+            background-color: var(--light-pink);
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--soft-pink);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--deep-pink);
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .admin-btn {
+            background: var(--white);
+            color: var(--deep-pink);
+            border: 1.5px solid var(--main-pink);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .search-section {
+            background: var(--white);
+            padding: 12px 15px 6px;
+        }
+
+        .search-box {
+            max-width: 1050px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 40px 11px 15px;
+            border: 1.5px solid var(--soft-pink);
+            border-radius: 25px;
+            background-color: var(--bg-pink);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--deep-pink);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .categories-nav {
+            background: var(--white);
+            padding: 10px 15px 12px;
+            border-bottom: 1.5px solid var(--light-pink);
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            background: var(--bg-pink);
+            color: var(--deep-pink);
+            border: 1px solid var(--soft-pink);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cat-pill.active, .cat-pill:hover {
+            background: var(--main-pink);
+            color: var(--white);
+            border-color: var(--main-pink);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #ff85c0, #ff4d94);
+            color: var(--white);
+            margin: 20px auto;
+            max-width: 1050px;
+            border-radius: 22px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25);
+        }
+
+        .hero-banner h2 {
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .admin-panel {
+            display: none;
+            background: var(--white);
+            border: 2px dashed var(--main-pink);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .admin-guide {
+            background: var(--bg-pink);
+            border: 1px solid var(--soft-pink);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            color: var(--deep-pink);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--soft-pink);
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background-color: #fffafd;
+            color: var(--text-color);
+        }
+
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--deep-pink);
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-heading::before {
+            content: "🌸";
+            font-size: 1.2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid var(--light-pink);
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .clickable-area {
+            cursor: pointer;
+        }
+
+        .badge-cat {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--light-pink);
+            color: var(--deep-pink);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .delete-btn {
+            display: none;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ff2e63;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .admin-mode .delete-btn {
+            display: block;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background-color: var(--light-pink);
+            display: block;
+        }
+
+        .product-info {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .price-box {
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--deep-pink);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .old-price {
+            color: #c48b9f;
+            text-decoration: line-through;
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--main-pink), var(--deep-pink));
+            color: var(--white);
+            border: none;
+            padding: 9px;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #full-product-page {
+            display: none;
+            max-width: 1050px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .back-to-store-btn {
+            background: var(--white);
+            color: var(--deep-pink);
+            border: 1.5px solid var(--soft-pink);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .full-product-card {
+            background: var(--white);
+            border-radius: 22px;
+            border: 1.5px solid var(--light-pink);
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .full-product-img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 2px solid var(--light-pink);
+        }
+
+        .full-product-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .full-product-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-color);
+            margin: 10px 0;
+        }
+
+        .full-product-desc {
+            background: var(--bg-pink);
+            padding: 15px;
+            border-radius: 14px;
+            line-height: 1.7;
+            font-size: 0.98rem;
+            margin: 15px 0;
+            border: 1px solid var(--light-pink);
+        }
+
+        .shades-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0 18px;
+        }
+
+        .shade-btn {
+            background: var(--bg-pink);
+            color: var(--deep-pink);
+            border: 1.5px solid var(--soft-pink);
+            padding: 7px 16px;
+            border-radius: 15px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .shade-btn.selected {
+            background: var(--deep-pink);
+            color: var(--white);
+            border-color: var(--deep-pink);
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .qty-btn {
+            background: var(--light-pink);
+            color: var(--deep-pink);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1.5px solid var(--light-pink);
+        }
+
+        .review-stars {
+            color: #ff69b4;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--deep-pink);
+        }
+
+        footer {
+            background: var(--light-pink);
+            margin-top: 40px;
+            padding: 30px 15px 20px;
+            border-top: 2px solid var(--soft-pink);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .footer-links button {
+            background: none;
+            border: none;
+            color: var(--deep-pink);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .trust-badges {
+            font-size: 0.88rem;
+            color: var(--deep-pink);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 2px solid var(--soft-pink);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .checkout-open-btn {
+            background: linear-gradient(135deg, var(--main-pink), var(--deep-pink));
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .checkout-open-btn:disabled {
+            background: #f3c6d8;
+            cursor: not-allowed;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 37, 54, 0.55);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            border: 2px solid var(--soft-pink);
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--light-pink);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--deep-pink);
+            cursor: pointer;
+        }
+
+        .cart-items-list {
+            background: var(--bg-pink);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--soft-pink);
+            font-size: 0.88rem;
+        }
+
+        .remove-item-btn {
+            background: var(--deep-pink);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .submit-order-btn {
+            background: linear-gradient(135deg, var(--main-pink), var(--deep-pink));
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 14px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            🌸 WELCOME TO NAM NAM STORE 🌸 | شحن لجميع المحافظات خلال 3 - 5 أيام عمل 🚚 | اطلبي الآن والدفع عند الاستلام ✨
+        </div>
+    </div>
+
+    <header>
+        <div class="brand-logo" onclick="showStoreHome()">🌸 Nam Nam</div>
+        <button class="admin-btn" onclick="toggleAdmin()">⚙️ إدارة المتجر</button>
+    </header>
+
+    <div class="search-section">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="ابحثي عن منتجك المفضل (ماسكارا، بلاشر، ليب لاينر...)" oninput="handleSearch()">
+        </div>
+    </div>
+
+    <div class="categories-nav">
+        <button class="cat-pill active" onclick="filterCategory('All', this)">الكل (All)</button>
+        <button class="cat-pill" onclick="filterCategory('Makeup', this)">Makeup</button>
+        <button class="cat-pill" onclick="filterCategory('Best Seller', this)">Best Seller</button>
+        <button class="cat-pill" onclick="filterCategory('Bundle', this)">Makeup Bundle</button>
+        <button class="cat-pill" onclick="filterCategory('Bride Box', this)">Bride Box</button>
+        <button class="cat-pill" onclick="filterCategory('Skin Care', this)">Skin Care</button>
+        <button class="cat-pill" onclick="filterCategory('Tools', this)">Tools</button>
+    </div>
+
+    <div id="store-home-view">
+        <div class="container">
+            <div class="hero-banner">
+                <h2>Nam Nam Cosmetics 💖</h2>
+                <p>كل اللي بتحلمي بيه من الميكب ومنتجات العناية بأحلى سعر في مصر ✨</p>
+            </div>
+
+            <div class="admin-panel" id="admin-panel">
+                <h3 style="color: var(--deep-pink); margin-bottom: 10px;">⚙️ لوحة التحكم في المنتجات</h3>
+                <div class="admin-guide">
+                    <strong>طريقة تعديل المنتجات وتثبيتها للعملاء:</strong><br>
+                    1. احذفي المنتجات الجاهزة بالضغط على علامة <strong>(×)</strong> الحمراء فوق كل منتج.<br>
+                    2. أضيفي منتجاتك وصورها وأسعارها من الخانات بالأسفل واضغطي <strong>"حفظ وإضافة المنتج"</strong>.<br>
+                    3. بعد الانتهاء، اضغطي <strong>"💾 تحميل ملف الموقع جاهز"</strong> ثم ارفعي الملف على GitHub ليظهر لكل الزوار.
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج:</label>
+                        <input type="text" id="prod-name" placeholder="مثال: ماسكارا شيجلام">
+                    </div>
+                    <div class="form-group">
+                        <label>القسم (Category):</label>
+                        <select id="prod-cat">
+                            <option value="Makeup">Makeup</option>
+                            <option value="Best Seller">Best Seller</option>
+                            <option value="Bundle">Makeup Bundle</option>
+                            <option value="Bride Box">Bride Box</option>
+                            <option value="Skin Care">Skin Care</option>
+                            <option value="Tools">Tools</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر الحالي (ج.م):</label>
+                        <input type="number" id="prod-price" placeholder="280">
+                    </div>
+                    <div class="form-group">
+                        <label>السعر قبل الخصم (اختياري):</label>
+                        <input type="number" id="prod-old-price" placeholder="320">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>وصف المنتج:</label>
+                    <textarea id="prod-desc" rows="2" placeholder="اكتبي تفاصيل المنتج ومميزاته هنا..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الدرجات / الألوان المتاحة (افصلي بينهم بفاصلة - اختياري):</label>
+                    <input type="text" id="prod-shades" placeholder="مثال: أسود فاحم، بني، ووتر بروف">
+                </div>
+                <div class="form-group">
+                    <label>صورة المنتج من موبايلك:</label>
+                    <input type="file" id="prod-image-file" accept="image/*">
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="addNewProduct()" style="background: var(--deep-pink); color: white; border: none; padding: 11px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; flex: 1;">➕ حفظ وإضافة المنتج</button>
+                    <button type="button" onclick="downloadUpdatedSite()" style="background: #2ecc71; color: white; border: none; padding: 11px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: bold; cursor: pointer; flex: 1;">💾 تحميل ملف الموقع جاهز</button>
+                </div>
+            </div>
+
+            <h3 class="section-heading" id="current-section-title">Trending Products</h3>
+            <div class="products-grid" id="products-container"></div>
+
+            <h3 class="section-heading">آراء عملاء Nam Nam</h3>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">"تسلم ايدك ع الحاجات كلها جميلة بصراحة والماسكارا تحفة والتغليف شيك جداً ❤️"</div>
+                    <div class="review-author">- Aya Saber</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">"الأوردر وصلني في ميعاده والحاجات كلها أصلية وأسعارها ممتازة بجد 😍"</div>
+                    <div class="review-author">- Menna</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">"أحلى ستور اتعاملت معاه في الميكب، ذوق وسرعة في الرد والتوصيل 🌸"</div>
+                    <div class="review-author">- Sara Ahmed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="full-product-page">
+        <button class="back-to-store-btn" onclick="showStoreHome()">→ العودة للمتجر</button>
+        
+        <div class="full-product-card">
+            <div>
+                <img id="full-img" src="" alt="" class="full-product-img">
+            </div>
+            <div class="full-product-details">
+                <div>
+                    <span id="full-cat" style="background: var(--light-pink); color: var(--deep-pink); padding: 5px 14px; border-radius: 15px; font-size: 0.85rem; font-weight: 700;"></span>
+                </div>
+                <h1 class="full-product-title" id="full-title"></h1>
+                <div style="margin-bottom: 10px;">
+                    <span id="full-price" style="color: var(--deep-pink); font-size: 1.5rem; font-weight: 800;"></span>
+                    <span id="full-old-price" class="old-price" style="font-size: 1rem;"></span>
+                </div>
+                
+                <div class="full-product-desc" id="full-desc"></div>
+
+                <div id="full-shades-wrapper" style="display: none;">
+                    <label style="font-weight: 700; font-size: 0.95rem; color: var(--deep-pink);">اختاري الدرجة:</label>
+                    <div class="shades-container" id="full-shades"></div>
+                </div>
+
+                <div class="qty-selector">
+                    <span style="font-weight: 700; color: var(--deep-pink);">الكمية:</span>
+                    <button class="qty-btn" onclick="changeFullQty(-1)">-</button>
+                    <span id="full-qty" style="font-weight: 800; font-size: 1.1rem; min-width: 24px; text-align: center;">1</span>
+                    <button class="qty-btn" onclick="changeFullQty(1)">+</button>
+                </div>
+
+                <button class="add-btn" id="full-add-btn" style="padding: 14px; font-size: 1.05rem;">أضف للسلة 🛍️</button>
+            </div>
+        </div>
+
+        <h3 class="section-heading" style="margin-top: 35px;">منتجات أخرى قد تعجبك ✨</h3>
+        <div class="products-grid" id="related-products-container"></div>
+    </div>
+
+    <footer>
+        <div class="brand-logo" onclick="showStoreHome()" style="margin-bottom: 8px;">🌸 Nam Nam</div>
+        <div class="trust-badges">🚚 التسليم خلال 3 - 5 أيام عمل • الدفع عند الاستلام</div>
+        <div class="footer-links">
+            <button onclick="openPolicy('shipping')">سياسة الشحن</button>
+            <button onclick="openPolicy('refund')">سياسة الاستبدال والاسترجاع</button>
+            <button onclick="openPolicy('privacy')">سياسة الخصوصية</button>
+            <button onclick="openPolicy('contact')">اتصل بنا</button>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--deep-pink); margin-top: 10px;">© 2026 Nam Nam Store. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <div class="cart-bar">
+        <div style="font-weight: 700; font-size: 0.95rem;">
+            السلة (<span id="cart-count">0</span>) | الإجمالي: <span style="color: var(--deep-pink);" id="cart-total">0</span> ج.م
+        </div>
+        <button class="checkout-open-btn" id="open-checkout-btn" onclick="openCheckoutModal()" disabled>
+            إتمام الطلب 🛍️
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--deep-pink);">بيانات الشحن وإتمام الطلب 🌸</h3>
+                <button class="close-modal" onclick="closeModal('checkout-modal')">×</button>
+            </div>
+            
+            <div class="cart-items-list" id="modal-cart-items"></div>
+
+            <form action="https://formsubmit.co" method="POST" onsubmit="return prepareOrderSubmission()">
+                <input type="hidden" name="_subject" value="New Order - Nam Nam Store">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="Order_Details" id="hidden-items">
+                <input type="hidden" name="Total_Price" id="hidden-total">
+
+                <div class="form-group">
+                    <label>الاسم بالكامل *</label>
+                    <input type="text" name="Customer_Name" id="cust-name" placeholder="اكتبي اسمك هنا..." required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الموبايل (واتساب) *</label>
+                    <input type="tel" name="Phone_Number" id="cust-phone" placeholder="01xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>المحافظة *</label>
+                    <input type="text" name="Governorate" id="cust-gov" placeholder="مثال: الشرقية، القاهرة، الجيزة..." required>
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل *</label>
+                    <textarea name="Full_Address" id="cust-address" rows="2" placeholder="المدينة / الحي / اسم الشارع / رقم العمارة..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية (اختياري)</label>
+                    <input type="text" name="Notes" id="cust-notes" placeholder="أي تفاصيل تحبي تضيفيها للأوردر...">
+                </div>
+
+                <button type="submit" class="submit-order-btn">تأكيد وإرسال الطلب الآن ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--deep-pink);" id="policy-title"></h3>
+                <button class="close-modal" onclick="closeModal('policy-modal')">×</button>
+            </div>
+            <p id="policy-body" style="line-height: 1.7; font-size: 0.95rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        /* PRODUCTS_DATA_START */
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "محدد شفاه رير بيوتي (Mirror Original)",
+                cat: "Best Seller",
+                price: 220,
+                oldPrice: 280,
+                desc: "محدد شفاه كريمي ناعم بتركيبة ثابتة ومقاومة للتلطخ، يمنح شفتيك تحديداً مثالياً ولوناً غنياً يدوم طوال اليوم.",
+                shades: ["Wise", "Humble", "Fun", "Lively"],
+                img: "https://unsplash.com"
+            },
+            {
+                id: 2,
+                name: "أحمر شفاه روز بيري سوفت مات (درجة 16)",
+                cat: "Best Seller",
+                price: 165,
+                oldPrice: 210,
+                desc: "أحمر شفاه بتركيبة مخملية ناعمة تمنحك لوناً غنياً وثباتاً مريحاً طوال اليوم دون جفاف.",
+                shades: ["درجة 16", "درجة 08", "درجة 12"],
+                img: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                name: "ماسكارا شيجلام لتكثيف الرموش",
+                cat: "Makeup",
+                price: 290,
+                oldPrice: 350,
+                desc: "ماسكارا بفرشاة مزدوجة تمنح رموشك طولاً وكثافة فائقة بدون تكتل مع ثبات يدوم 24 ساعة.",
+                shades: ["أسود فاحم"],
+                img: "https://unsplash.com"
+            },
+            {
+                id: 4,
+                name: "بلاشر سائل سوفت بينك",
+                cat: "Makeup",
+                price: 250,
+                oldPrice: 300,
+                desc: "بلاشر سائل خفيف الوزن يندمج بسهولة على البشرة ليمنحك توريدة طبيعية مشرقة تدوم طويلاً.",
+                shades: ["Love Cake", "Rose Ritual", "Petal Talk"],
+                img: "https://unsplash.com"
+            },
+            {
+                id: 5,
+                name: "بوكس العروسة المتكامل (Bride Box)",
+                cat: "Bride Box",
+                price: 1450,
+                oldPrice: 1800,
+                desc: "بوكس متكامل يضم أساسيات الميكب ومنتجات العناية بالبشرة بتغليف هدايا فاخر مناسب للعرائس.",
+                shades: [],
+                img: "https://unsplash.com"
+            },
+            {
+                id: 6,
+                name: "طقم فرش ميكب احترافي 12 قطعة",
+                cat: "Tools",
+                price: 310,
+                oldPrice: 380,
+                desc: "فرش ناعمة عالية الكثافة لتوزيع الفاونديشن والباودر والآيشادو باحترافية مع حقيبة أنيقة.",
+                shades: ["بينك", "روز جولد"],
+                img: "https://unsplash.com"
+            }
+        ];
+        /* PRODUCTS_DATA_END */
+
+        let products = JSON.parse(localStorage.getItem('namnam_products_v2')) || defaultProducts;
+        let cart = [];
+        let currentCategory = 'All';
+        let isAdmin = false;
+        let currentFullProduct = null;
+        let selectedShade = '';
+        let fullQty = 1;
+
+        function saveProducts() {
+            try {
+                localStorage.setItem('namnam_products_v2', JSON.stringify(products));
+            } catch (e) {
+                alert('مساحة التخزين المؤقتة ممتلئة، اضغطي على "تحميل ملف الموقع جاهز" لحفظ منتجاتك في ملف.');
+            }
+        }
+
+        function renderProducts(list = products) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 30px; color: var(--deep-pink); font-weight: 700;">لا توجد منتجات حالياً 🌸</p>';
+                return;
+            }
+
+            list.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <button class="delete-btn" onclick="deleteProduct(${prod.id})" title="حذف المنتج">×</button>
+                    <div class="clickable-area" onclick="openProductPage(${prod.id})">
+                        <span class="badge-cat">${prod.cat}</span>
+                        <img src="${prod.img}" alt="${prod.name}" class="product-img">
+                        <div class="product-info">
+                            <div class="product-title">${prod.name}</div>
+                            <div class="price-box">
+                                <span class="product-price">${prod.price} ج.م</span>
+                                ${prod.oldPrice ? `<span class="old-price">${prod.oldPrice} ج.م</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 0 12px 12px;">
+                        <button class="add-btn" onclick="quickAdd(${prod.id})">أضف للسلة 🛍️</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('current-section-title').innerText = cat === 'All' ? 'Trending Products' : cat;
+            showStoreHome();
+            applyFilters();
+        }
+
+        function handleSearch() {
+            showStoreHome();
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'All' || p.cat === currentCategory;
+                const matchText = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+            renderProducts(filtered);
+        }
+
+        function openProductPage(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+
+            currentFullProduct = prod;
+            fullQty = 1;
+            selectedShade = (prod.shades && prod.shades.length > 0) ? prod.shades[0] : '';
+
+            document.getElementById('store-home-view').style.display = 'none';
+            document.getElementById('full-product-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('full-img').src = prod.img;
+            document.getElementById('full-cat').innerText = prod.cat;
+            document.getElementById('full-title').innerText = prod.name;
+            document.getElementById('full-price').innerText = prod.price + ' ج.م';
+            document.getElementById('full-old-price').innerText = prod.oldPrice ? prod.oldPrice + ' ج.م' : '';
+            document.getElementById('full-desc').innerText = prod.desc;
+            document.getElementById('full-qty').innerText = fullQty;
+
+            const shadesWrapper = document.getElementById('full-shades-wrapper');
+            const shadesContainer = document.getElementById('full-shades');
+            shadesContainer.innerHTML = '';
+
+            if (prod.shades && prod.shades.length > 0) {
+                shadesWrapper.style.display = 'block';
+                prod.shades.forEach((shade, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'shade-btn' + (idx === 0 ? ' selected' : '');
+                    btn.innerText = shade;
+                    btn.onclick = () => {
+                        document.querySelectorAll('.shade-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selectedShade = shade;
+                    };
+                    shadesContainer.appendChild(btn);
+                });
+            } else {
+                shadesWrapper.style.display = 'none';
+            }
+
+            document.getElementById('full-add-btn').onclick = () => {
+                addToCart(prod, fullQty, selectedShade);
+            };
+
+            const relatedContainer = document.getElementById('related-products-container');
+            relatedContainer.innerHTML = '';
+            const related = products.filter(p => p.id !== id).slice(0, 4);
+            related.forEach(rel => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="clickable-area" onclick="openProductPage(${rel.id})">
+                        <span class="badge-cat">${rel.cat}</span>
+                        <img src="${rel.img}" alt="${rel.name}" class="product-img">
+                        <div class="product-info">
+                            <div class="product-title">${rel.name}</div>
+                            <div class="price-box">
+                                <span class="product-price">${rel.price} ج.م</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 0 12px 12px;">
+                        <button class="add-btn" onclick="quickAdd(${rel.id})">أضف للسلة 🛍️</button>
+                    </div>
+                `;
+                relatedContainer.appendChild(card);
+            });
+        }
+
+        function showStoreHome() {
+            document.getElementById('full-product-page').style.display = 'none';
+            document.getElementById('store-home-view').style.display = 'block';
+        }
+
+        function changeFullQty(delta) {
+            fullQty = Math.max(1, fullQty + delta);
+            document.getElementById('full-qty').innerText = fullQty;
+        }
+
+        function quickAdd(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const defaultShade = (prod.shades && prod.shades.length > 0) ? prod.shades[0] : '';
+            addToCart(prod, 1, defaultShade);
+        }
+
+        function addToCart(prod, qty, shade) {
+            const itemKey = prod.id + '-' + shade;
+            const existing = cart.find(c => c.key === itemKey);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: prod.name,
+                    price: prod.price,
+                    qty: qty,
+                    shade: shade
+                });
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            renderModalCart();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-total').innerText = total;
+            document.getElementById('open-checkout-btn').disabled = count === 0;
+        }
+
+        function openCheckoutModal() {
+            renderModalCart();
+            document.getElementById('checkout-modal').style.display = 'flex';
+        }
+
+        function renderModalCart() {
+            const container = document.getElementById('modal-cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; font-size:0.88rem;">السلة فارغة</p>';
+                return;
+            }
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item-row">
+                    <span>${item.name} ${item.shade ? `(${item.shade})` : ''} × ${item.qty}</span>
+                    <span>
+                        <strong>${item.price * item.qty} ج.م</strong>
+                        <button type="button" class="remove-item-btn" onclick="removeFromCart(${idx})">حذف</button>
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function prepareOrderSubmission() {
+            if (cart.length === 0) {
+                alert('السلة فارغة! أضيفي منتجات أولاً.');
+                return false;
+            }
+            const itemsSummary = cart.map(i => `${i.name}${i.shade ? ' [' + i.shade + ']' : ''} (Qty: ${i.qty}) = ${i.price * i.qty} EGP`).join(' | ');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('hidden-items').value = itemsSummary;
+            document.getElementById('hidden-total').value = total + ' EGP';
+            return true;
+        }
+
+        function toggleAdmin() {
+            isAdmin = !isAdmin;
+            document.getElementById('admin-panel').style.display = isAdmin ? 'block' : 'none';
+            document.body.classList.toggle('admin-mode', isAdmin);
+        }
+
+        function compressImage(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 500;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('prod-name').value.trim();
+            const cat = document.getElementById('prod-cat').value;
+            const price = Number(document.getElementById('prod-price').value);
+            const oldPrice = Number(document.getElementById('prod-old-price').value) || null;
+            const desc = document.getElementById('prod-desc').value.trim() || 'منتج مميز من متجر Nam Nam.';
+            const shadesRaw = document.getElementById('prod-shades').value.trim();
+            const shades = shadesRaw ? shadesRaw.split('،').join(',').split(',').map(s => s.trim()).filter(Boolean) : [];
+            const fileInput = document.getElementById('prod-image-file');
+
+            if (!name || !price) {
+                alert('من فضلك أدخلي اسم المنتج والسعر الحالي.');
+                return;
+            }
+
+            const finalizeAdd = (imgSrc) => {
+                products.unshift({
+                    id: Date.now(),
+                    name,
+                    cat,
+                    price,
+                    oldPrice,
+                    desc,
+                    shades,
+                    img: imgSrc
+                });
+                saveProducts();
+                applyFilters();
+                document.getElementById('prod-name').value = '';
+                document.getElementById('prod-price').value = '';
+                document.getElementById('prod-old-price').value = '';
+                document.getElementById('prod-desc').value = '';
+                document.getElementById('prod-shades').value = '';
+                fileInput.value = '';
+                alert('تمت إضافة المنتج بنجاح 🌸\nلا تنسي الضغط على "تحميل ملف الموقع جاهز" بعد الانتهاء من كل المنتجات لرفعه على GitHub.');
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                compressImage(fileInput.files[0], finalizeAdd);
+            } else {
+                finalizeAdd('https://unsplash.com');
+            }
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveProducts();
+            applyFilters();
+        }
+
+        function downloadUpdatedSite() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const startTag = '/* PRODUCTS_DATA_START */';
+            const endTag = '/* PRODUCTS_DATA_END */';
+            const startIndex = fullHtml.indexOf(startTag);
+            const endIndex = fullHtml.indexOf(endTag) + endTag.length;
+
+            if (startIndex === -1 || endIndex === -1) {
+                alert('حدث خطأ أثناء تجهيز الملف.');
+                return;
+            }
+
+            const newProductsBlock = `${startTag}\n        const defaultProducts = ${JSON.stringify(products, null, 4)};\n        ${endTag}`;
+            let updatedHtml = fullHtml.slice(0, startIndex) + newProductsBlock + fullHtml.slice(endIndex);
+
+            updatedHtml = updatedHtml.replace('class="admin-mode"', '');
+            updatedHtml = updatedHtml.replace('id="admin-panel" style="display: block;"', 'id="admin-panel"');
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('تم تحميل ملف index.html الجديد على موبايلك! ارفعيه الآن على GitHub ليظهر لكل الزوار.');
+        }
+
+        function openPolicy(type) {
+            const policies = {
+                shipping: {
+                    title: 'سياسة الشحن والتوصيل 🚚',
+                    body: 'يتم توصيل جميع الطلبات إلى باب المنزل في جميع محافظات مصر خلال 3 إلى 5 أيام عمل، والدفع متاح نقداً عند الاستلام بعد معاينة الأوردر.'
+                },
+                refund: {
+                    title: 'سياسة الاستبدال والاسترجاع ✨',
+                    body: 'حرصاً على السلامة والصحة العامة، يُرجى معاينة المنتجات عند الاستلام أمام المندوب. الاسترجاع أو الاستبدال متاح في حالة وجود أي تلف أو خطأ في الأوردر فقط.'
+                },
+                privacy: {
+                    title: 'سياسة الخصوصية 🔒',
+                    body: 'جميع بياناتك الشخصية (الاسم، رقم الهاتف، العنوان) تُستخدم فقط لتوصيل طلبك بأمان ولا يتم مشاركتها مع أي طرف ثالث.'
+                },
+                contact: {
+                    title: 'اتصل بنا 💖',
+                    body: 'لأي استفسار أو مساعدة بخصوص طلبك، يمكنك مراسلتنا عبر البريد الإلكتروني: riudydhdd@gmail.com وسنرد عليكِ في أسرع وقت.'
+                }
+            };
+            document.getElementById('policy-title').innerText = policies[type].title;
+            document.getElementById('policy-body').innerText = policies[type].body;
+            document.getElementById('policy-modal').style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
